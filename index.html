@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wellness Score Simulator</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <h1>Wellness Score<br><span class="sub">Simulator</span></h1>
+
+    <section class="control">
+      <label class="control-label">반려견 페르소나</label>
+      <div id="persona-list" class="persona-list"></div>
+    </section>
+
+    <section class="control">
+      <label class="control-label" for="algorithm-select">알고리즘</label>
+      <select id="algorithm-select" class="select"></select>
+    </section>
+
+    <section class="control">
+      <label class="control-label">표시 기간</label>
+      <div class="range-buttons">
+        <button data-range="30" class="range-btn">30일</button>
+        <button data-range="60" class="range-btn active">60일</button>
+        <button data-range="90" class="range-btn">90일</button>
+      </div>
+    </section>
+
+    <section class="control">
+      <label class="control-label">차트 옵션</label>
+      <label class="checkbox"><input type="checkbox" id="show-breakdown" checked> 영역별 점수 표시</label>
+      <label class="checkbox"><input type="checkbox" id="show-baseline"> 7일 베이스라인 표시</label>
+    </section>
+  </aside>
+
+  <main class="main">
+    <header class="persona-header">
+      <div class="persona-avatar" id="persona-avatar">🐕</div>
+      <div class="persona-info">
+        <h2 id="persona-name"></h2>
+        <p id="persona-desc"></p>
+        <p id="persona-test-case" class="test-case"></p>
+      </div>
+      <div class="persona-stats" id="persona-stats"></div>
+    </header>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>일별 Wellness Score</h3>
+        <div id="score-summary" class="score-summary"></div>
+      </div>
+      <div class="chart-container">
+        <canvas id="chart"></canvas>
+      </div>
+      <div class="chart-legend-note">
+        ● Wellness Score 　 ● 활동량 점수 　 ● 수면 점수 　 ▲ 페널티 발생일
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>선택일 상세 분석</h3>
+        <span class="hint">차트의 점을 클릭하거나 표에서 행을 선택하세요</span>
+      </div>
+      <div id="day-detail" class="day-detail">
+        <p class="empty-state">날짜를 선택하면 점수 계산 내역을 보여드립니다.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>일별 데이터 (최근순)</h3>
+      </div>
+      <div class="table-wrap">
+        <table id="data-table" class="data-table">
+          <thead>
+            <tr>
+              <th>날짜</th>
+              <th>요일</th>
+              <th>걸음수</th>
+              <th>활동시간</th>
+              <th>수면</th>
+              <th>뒤척임</th>
+              <th>긁기</th>
+              <th>핥기</th>
+              <th>구토</th>
+              <th>수동기록</th>
+              <th class="score-col">점수</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="personas.js"></script>
+<script src="algorithms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
